@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "SymlinkCreator": {
+      "commandName": "Project",
+      "commandLineArgs": "roms.txt /srv/dev-disk-by-label-WD4D1/Everything/Games/Nintendo/DS/Sets/No-Intro/Carts /srv/dev-disk-by-label-WD4D1/Everything/Games/Roms/DS"
+    }
+  }
+}
