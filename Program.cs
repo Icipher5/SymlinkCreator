@@ -69,46 +69,57 @@ namespace SymlinkCreator
                     else if (rom.Contains("(Korea"))
                     {
                         region = $"{_Other}{_Korea}";
+                        AddToList(ref countryFolders, $"{_Other}");
                     }
                     else if (rom.Contains("(Australia"))
                     {
                         region = $"{_Other}{_Australia}";
+                        AddToList(ref countryFolders, $"{_Other}");
                     }
                     else if (rom.Contains("(Netherlands"))
                     {
                         region = $"{_Other}{_Netherlands}";
+                        AddToList(ref countryFolders, $"{_Other}");
                     }
                     else if (rom.Contains("(France"))
                     {
                         region = $"{_Other}{_France}";
+                        AddToList(ref countryFolders, $"{_Other}");
                     }
                     else if (rom.Contains("(Germany"))
                     {
                         region = $"{_Other}{_Germany}";
+                        AddToList(ref countryFolders, $"{_Other}");
                     }
                     else if (rom.Contains("(Spain"))
                     {
                         region = $"{_Other}{_Spain}";
+                        AddToList(ref countryFolders, $"{_Other}");
                     }
                     else if (rom.Contains("(Russia"))
                     {
                         region = $"{_Other}{_Russia}";
+                        AddToList(ref countryFolders, $"{_Other}");
                     }
                     else if (rom.Contains("(Italy"))
                     {
                         region = $"{_Other}{_Italy}";
+                        AddToList(ref countryFolders, $"{_Other}");
                     }
                     else if (rom.Contains("(Sweden"))
                     {
                         region = $"{_Other}{_Sweden}";
+                        AddToList(ref countryFolders, $"{_Other}");
                     }
                     else if (rom.Contains("(Canada"))
                     {
                         region = $"{_Other}{_Canada}";
+                        AddToList(ref countryFolders, $"{_Other}");
                     }
                     else if (rom.Contains("(Asia"))
                     {
                         region = $"{_Other}{_Asia}";
+                        AddToList(ref countryFolders, $"{_Other}");
                     }
                     else
                     {
