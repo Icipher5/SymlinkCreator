@@ -10,8 +10,8 @@ namespace SymlinkCreator
         private static readonly string _RemoveDir = "rm -r";
         private static readonly string _MakeDir = "mkdir";
 
-        private static readonly string _SymScriptFile = "symlinks.sh";
         private static readonly string _TempFile = "temp";
+        private static string _SymScriptFile = "symlinks.sh";
 
         private static readonly string _Japan = @"2\ Japan/";
         private static readonly string _Europe = @"2\ Europe/";
@@ -40,7 +40,16 @@ namespace SymlinkCreator
             string file = args[0];
             string romsFolder = args[1];
             string linkFolder = args[2];
+            if (args.GetLength(0).ToString() == "4")
+            {
+                _SymScriptFile = args[3];
+                if (!_SymScriptFile.EndsWith(".sh"))
+                {
+                    _SymScriptFile += ".sh";
+                }
+            }
 
+            romsFolder = romsFolder.Replace(" ", @"\ ");
             if (!romsFolder.EndsWith('/'))
             {
                 romsFolder += "/";
