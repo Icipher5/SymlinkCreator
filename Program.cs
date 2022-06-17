@@ -29,6 +29,8 @@ namespace SymlinkCreator
         private static readonly string _Canada = @"Canada/";
         private static readonly string _Asia = @"Asia/";
 
+        private static readonly string _Disc = @"(Disc";
+
         static void Main(string[] args)
         {
             if (args.Length != 3)
@@ -136,6 +138,12 @@ namespace SymlinkCreator
                     }
                     AddToList(ref countryFolders, region);
 
+                    //if (rom.Contains(_Disc))
+                    //{
+                    //    var index = rom.LastIndexOf(_Disc);
+                    //    rom = rom.Remove(index, 8);
+                    //}
+
                     rom = rom.Replace(" ", @"\ ");
                     rom = rom.Replace("'", @"\'");
                     rom = rom.Replace("(", @"\(");
@@ -144,6 +152,7 @@ namespace SymlinkCreator
                     rom = rom.Replace(",", @"\,");
                     rom = rom.Replace("&", @"\&");
                     rom = rom.Replace("^", @"\^");
+                    rom = rom.Replace(";", @"\;");
 
                     symScript.Write($"{_SymlinkCmd} {romsFolder}{rom} {linkFolder}{region}{rom}\n");
                     rom = romsFile.ReadLine();
@@ -154,10 +163,13 @@ namespace SymlinkCreator
             {
                 using StreamWriter symScript = File.CreateText(_SymScriptFile);
                 // remove old links
-                symScript.Write($"{_RemoveDir} {linkFolder}\n");
                 symScript.Write($"{_MakeDir} {linkFolder}\n");
                 foreach (var regionFolder in countryFolders)
                 {
+                    if (regionFolder.IndexOf($"/") == regionFolder.Length - 1)
+                    {
+                        symScript.Write($"{_RemoveDir} {linkFolder}{regionFolder}\n");
+                    }
                     symScript.Write($"{_MakeDir} {linkFolder}{regionFolder}\n");
                 }
 
