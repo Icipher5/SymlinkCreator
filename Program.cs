@@ -69,7 +69,7 @@ namespace SymlinkCreator
                 while (rom != null)
                 {
                     string region = "";
-                    if (rom.Contains("(USA"))
+                    if (rom.Contains("(USA") || rom.Contains("(World"))
                     {
                         region = _USA;
                     }
